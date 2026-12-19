@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Meet Kapil Meena, beginning a robotics journey and sharing every step along the way.">
+  <title>Kapil Meena — My Robotics Journey</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f0e8;
+      --ink: #182722;
+      --muted: #5f6d65;
+      --green: #28745c;
+      --line: #d4ddd3;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .page {
+      position: relative;
+      display: grid;
+      min-height: min(82vh, 780px);
+      place-items: center;
+      overflow: hidden;
+      padding: 7rem 1.5rem 2.5rem;
+    }
+    .resume {
+      position: absolute;
+      top: 1.5rem;
+      right: clamp(1.25rem, 5vw, 4.5rem);
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .7rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 5px 18px rgba(24,39,34,.06);
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color .2s, background .2s, color .2s, box-shadow .2s, transform .2s;
+    }
+    .resume:hover { border-color: var(--green); background: #fff; color: var(--green); box-shadow: 0 10px 24px rgba(40,116,92,.16); transform: translateY(-3px); }
+    .resume:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+    .hero-layout {
+      display: grid;
+      align-items: center;
+      gap: clamp(1.5rem, 5vw, 4rem);
+      width: min(100%, 1240px);
+      grid-template-columns: minmax(0, 1fr) minmax(420px, 1.05fr);
+      gap: clamp(2rem, 5vw, 5rem);
+      transform: translateY(-1vh);
+    }
+    .intro { width: min(100%, 700px); }
+    .robot-figure {
+      position: relative;
+      display: grid;
+      min-width: 0;
+      place-items: center;
+      margin: 0;
+      isolation: isolate;
+    }
+    .robot-figure::before {
+      position: absolute;
+      z-index: -1;
+      width: min(82%, 390px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, #dce9dc 0%, #e8ede2 57%, transparent 70%);
+      content: "";
+    }
+    .robot-figure img {
+      display: block;
+      width: min(100%, 680px);
+      height: auto;
+      filter: drop-shadow(0 24px 24px rgba(25, 43, 35, .15));
+      animation: float 5s ease-in-out infinite;
+      transition: transform .35s ease, filter .35s ease;
+    }
+    .robot-figure:hover img {
+      transform: translateY(-8px) rotate(1deg) scale(1.025);
+      filter: drop-shadow(0 32px 28px rgba(25, 43, 35, .2));
+    }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin: 0 0 1.5rem;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 1.6rem; height: 1px; background: currentColor; content: ""; }
+    h1 {
+      max-width: none;
+      white-space: nowrap;
+      margin: 0;
+      font-size: clamp(2.6rem, 6.2vw, 5rem);
+      font-weight: 600;
+      letter-spacing: -.075em;
+      line-height: .98;
+    }
+    h1 span { color: var(--green); }
+    .copy {
+      max-width: 580px;
+      margin: 2rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.8;
+    }
+    .note {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      margin-top: 2.25rem;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    .dot { width: .5rem; height: .5rem; border-radius: 50%; background: #7ca582; box-shadow: 0 0 0 4px #7ca58220; }
+    .orbit { position: absolute; z-index: -1; top: 50%; right: -9rem; width: 25rem; height: 25rem; border: 1px solid #47745c12; border-radius: 50%; transform: translateY(-50%); }
+    .orbit::before, .orbit::after { position: absolute; border: 1px solid #47745c12; border-radius: 50%; content: ""; }
+    .orbit::before { inset: 2.2rem; }
+    .orbit::after { inset: 4.4rem; }
+    .learning { width: 100%; margin: 0 auto 4rem; padding: 1rem clamp(1rem, 5vw, 5rem) 3rem; }
+    .journey { width:100%; padding: .6rem clamp(1rem,5vw,5rem) 1rem; }
+    .journey + .journey { padding-top: 0; }
+    .journey-heading { width:100%; margin:0 auto 1.3rem; }
+    .journey-heading h2 { margin:.4rem 0; font-size:clamp(1.7rem,4vw,2.6rem); letter-spacing:-.05em; }
+    .journey-heading > p:last-child { margin:0; color:var(--muted); line-height:1.6; }
+    .week-card { width:100%; margin:0 auto .8rem; overflow:hidden; padding:0 1.2rem 1.2rem; border:1px solid #dce3d9; border-radius:1.5rem; background:linear-gradient(145deg,#fffefa,#edf2e9); box-shadow:0 20px 55px rgba(24,39,34,.08); }
+    .week-content { padding:0 clamp(1rem,3vw,2rem) 1.8rem; }
+    .week-content[hidden] { display:none; }
+    .week-story { width:100%; margin:0 auto; }
+    .week-takeaways { display:grid; gap:.8rem; margin-top:1.2rem; }
+    .story-opening { margin:0 0 2rem; color:var(--ink); font-family:Georgia,serif; font-size:clamp(1.15rem,2.3vw,1.55rem); line-height:1.7; }
+    .story-opening em { color:var(--green); }
+    .story-chapter { display:block; min-width:0; padding:1.35rem; border:1px solid var(--line); border-radius:1.1rem; background:linear-gradient(150deg,#fff,#f2f5ef); box-shadow:0 10px 28px rgba(24,39,34,.045); }
+    .story-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+    .story-index { display:grid; width:2.1rem; margin-bottom:.9rem; height:2.1rem; place-items:center; border-radius:50%; color:var(--green); background:#e5efe5; font-size:.76rem; font-weight:800; }
+    .story-chapter h3 { margin:.15rem 0 .55rem; font-size:1.08rem; letter-spacing:-.02em; }
+    .story-chapter p, .story-chapter li { color:var(--muted); font-size:.94rem; line-height:1.75; }
+    .story-chapter p { margin:.4rem 0; }
+    .story-chapter ul { display:grid; gap:.35rem; margin:.65rem 0; padding-left:1.2rem; }
+    .motion-session-label { display:inline-block; margin:.7rem 0 .15rem !important; padding:.35rem .65rem; border-radius:999px; color:var(--green) !important; background:#e5efe5; font-size:.72rem !important; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .motion-lesson p { margin:.65rem 0; color:var(--muted); font-size:.94rem; line-height:1.75; }
+    .motion-figure { margin:1.1rem 0 1.3rem; }
+    .motion-figure svg { display:block; width:100%; height:auto; }
+    .motion-figure figcaption { margin:.5rem .2rem 0; color:var(--muted); font-size:.82rem; line-height:1.5; }
+    .equation { display:inline-block; padding:.1rem .45rem; border-radius:.35rem; color:#20352d; background:#e5efe5; font-family:ui-monospace,monospace; white-space:nowrap; }
+    .story-link { display:inline-block; margin-top:.7rem; color:var(--green); font-size:.9rem; font-weight:700; text-decoration-thickness:1px; text-underline-offset:3px; }
+
+    .story-ending { margin:1rem 0 0; padding:1.2rem 1.4rem; border-left:3px solid var(--green); border-radius:0 .8rem .8rem 0; color:var(--ink); background:#edf2e9; font-family:Georgia,serif; line-height:1.7; }
+    .lesson-hub { margin-bottom: 1.2rem; padding: clamp(1.2rem,3vw,2rem); border: 1px solid var(--line); border-radius: 1.4rem; background: linear-gradient(120deg,#fffefa,#eaf0e8); }
+    .lesson-hub-row { display:flex; align-items:center; justify-content:space-between; gap:1.2rem; }
+    .lesson-hub h2 { margin:0; font-size:clamp(1.35rem,3vw,2rem); letter-spacing:-.04em; }
+    .lesson-hub p { margin:.4rem 0 0; color:var(--muted); font-size:.92rem; line-height:1.5; }
+    .lesson-hub-button { display:inline-flex; align-items:center; gap:.6rem; flex:0 0 auto; padding:.8rem 1.1rem; border:0; border-radius:999px; color:white; background:var(--green); font:inherit; font-size:.9rem; font-weight:700; cursor:pointer; transition:transform .2s,background .2s; }
+    .lesson-hub-button:hover { background:#1e604b; transform:translateY(-2px); }
+    .lesson-hub-button:focus-visible { outline:3px solid var(--green); outline-offset:3px; }
+    .lesson-stack[hidden] { display:none; }
+    .lesson-stack.is-open { animation: reveal .35s ease both; }
+    @media (max-width:520px) { .lesson-hub-row { align-items:flex-start; flex-direction:column; } }
+    .lesson-card { margin-bottom: 1.1rem; overflow: hidden; border: 1px solid #dce3d9; border-radius: 1.5rem; background: linear-gradient(145deg, #fffefa, #edf2e9); box-shadow: 0 20px 55px rgba(24,39,34,.08); }
+    .lesson-toggle { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.2rem; width: 100%; padding: clamp(1.2rem,3vw,2rem); border: 0; color: var(--ink); background: transparent; text-align: left; cursor: pointer; }
+    .lesson-toggle:hover { background: rgba(255,255,255,.55); }
+    .lesson-toggle:focus-visible, .category:focus-visible { outline: 3px solid var(--green); outline-offset: -4px; }
+    .lesson-number { display: grid; width: 3.4rem; height: 3.4rem; place-items: center; border-radius: 1.1rem; color: white; background: var(--green); font-size: .9rem; font-weight: 750; }
+    .lesson-title-wrap small { display: block; margin-bottom: .35rem; color: var(--green); font-size: .72rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .lesson-title-wrap strong { display: block; font-size: clamp(1.35rem,3vw,2rem); letter-spacing: -.04em; }
+    .lesson-title-wrap span { display: block; margin-top: .4rem; color: var(--muted); font-size: .94rem; }
+    .lesson-chevron { color: var(--green); font-size: 1.5rem; transition: transform .25s; }
+    .lesson-toggle[aria-expanded="true"] .lesson-chevron { transform: rotate(180deg); }
+    .lesson-content { padding: 0 clamp(1rem,3vw,2rem) 2rem; }
+    .lesson-content[hidden], .category-detail[hidden] { display: none; }
+    .lesson-lead { margin: 0 0 1.2rem; color: var(--muted); line-height: 1.7; }
+    .category-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .8rem; }
+    .category { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .7rem; min-height: 76px; padding: .85rem; border: 1px solid #d7e1d6; border-radius: 1rem; color: var(--ink); background: rgba(255,255,255,.8); text-align: left; cursor: pointer; transition: .2s ease; }
+    .category:hover, .category[aria-pressed="true"] { border-color: var(--green); background: #f5faf5; box-shadow: 0 8px 20px rgba(40,116,92,.1); transform: translateY(-2px); }
+    .category-icon { display: grid; width: 2.2rem; height: 2.2rem; place-items: center; border-radius: .75rem; color: var(--green); background: #e5efe5; font-size: 1.1rem; }
+    .category strong { font-size: .93rem; }
+    .foundation-list { display: grid; gap: .65rem; }
+    .foundation-item { overflow: hidden; border: 1px solid #d7e1d6; border-radius: 1rem; background: rgba(255,255,255,.8); }
+    .foundation-item summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .8rem; min-height: 68px; padding: .75rem 1rem; cursor: pointer; list-style: none; }
+    .foundation-item summary::-webkit-details-marker { display: none; }
+    .foundation-item summary:focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
+    .foundation-item summary strong { font-size: .95rem; }
+    .foundation-item[open] summary { background: #f5faf5; }
+    .foundation-item[open] .foundation-chevron { transform: rotate(180deg); }
+    .foundation-chevron { color: var(--green); transition: transform .2s; }
+    .foundation-item p { margin: 0; padding: 0 1rem 1rem 4rem; color: var(--muted); font-size: .92rem; line-height: 1.65; }
+    .tool-points { display: grid; gap: .35rem; margin: 0; padding: 0 1rem 1rem 4rem; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+    .roadmap-list { display: grid; gap: .65rem; counter-reset: roadmap; }
+    .roadmap-item { counter-increment: roadmap; }
+    .roadmap-item summary { grid-template-columns: auto 1fr auto; }
+    .roman-number { display: grid; width: 2.2rem; height: 2.2rem; place-items: center; border-radius: .7rem; color: var(--green); background: #e5efe5; font-size: .78rem; font-weight: 800; }
+    .roadmap-body { padding: 0 1rem 1rem 4rem; }
+    .roadmap-body p { margin: 0 0 .6rem; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+    .roadmap-body ul { display: grid; gap: .4rem; margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+    .roadmap-subtitle { margin: .75rem 0 .35rem; color: var(--ink); font-size: .82rem; font-weight: 700; }
+    .tool-list { display: grid; gap: .7rem; margin: 0; padding: 0 1rem 1rem 4rem; list-style: none; }
+    .tool-list li { display: grid; grid-template-columns: minmax(150px,.35fr) 1fr; gap: .8rem; padding: .65rem .8rem; border-radius: .7rem; background: #f4f7f1; font-size: .9rem; }
+    .tool-list strong { color: var(--ink); }
+    .tool-list span { color: var(--muted); line-height: 1.5; }
+    @media (max-width: 520px) { .tool-points { padding-left: 2.6rem; } .tool-list { padding-left: 1rem; } .tool-list li { grid-template-columns: 1fr; gap: .2rem; } }
+    .category .arrow { color: #829188; }
+    .category-detail { display: grid; grid-template-columns: minmax(280px,.9fr) minmax(0,1.1fr); gap: 1.6rem; align-items: start; margin-top: 1rem; padding: clamp(1.1rem,3vw,1.7rem); border-radius: 1.1rem; color: #f4f7f3; background: #20352d; animation: reveal .25s ease both; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .category-detail img { grid-column: 1; grid-row: 1; width: 100%; height: 100%; min-height: 250px; max-height: 350px; object-fit: cover; border-radius: .85rem; }
+    .category-detail-content { grid-column: 2; grid-row: 1; min-width: 0; }
+    .category-detail h3 { margin: 0 0 .5rem; font-size: 1.35rem; }
+    .category-detail p { margin: 0; color: #c5d2c9; line-height: 1.65; }
+    .detail-kicker { display:block; margin-bottom:.5rem; color:#c3e0ca; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .detail-group { margin-top: 1.25rem; }
+    .detail-group h4 { margin-bottom: .65rem; }
+    .category-summary { max-width: 62ch; }
+    .category-detail h4 { margin: 0 0 .65rem; color: #c3e0ca; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+    .function-list { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+    .function-list li { padding: .55rem .75rem; border: 1px solid #526d5e; border-radius: 999px; color: #f2f6f2; font-size: .85rem; }
+    @media (max-width: 760px) {
+      .page { padding: 7.5rem 1.35rem 3rem; }
+      .hero-layout { grid-template-columns: minmax(0, 1.05fr) minmax(230px, .95fr); gap: 1.5rem; transform: translateY(-1vh); }
+      .intro { margin-inline: 0; }
+      .robot-figure { width: 100%; margin: 0; }
+      .robot-figure img { width: 100%; }
+      h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); }
+    }
+    @media (max-width: 760px) {
+      .category-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .category-detail { grid-template-columns: 1fr; gap: 1rem; }
+      .category-detail img { min-height: 180px; max-height: 240px; }
+    }
+    @media (max-width: 520px) {
+      .learning { margin-top: 0; padding-inline: .9rem; }
+      .journey { padding-inline: .9rem; }
+      .week-card { padding-inline: .55rem; }
+      .page { min-height: auto; padding-bottom: 1rem; }
+      .lesson-toggle { grid-template-columns: auto 1fr auto; gap: .8rem; }
+      .lesson-number { width: 2.8rem; height: 2.8rem; }
+      .lesson-content { padding-inline: 1rem; }
+      .category-grid { grid-template-columns: 1fr; }
+      .category { min-height: 64px; }
+    }
+    @media (max-width: 520px) {
+      .page { padding: 7rem 1.35rem 2rem; }
+      .hero-layout { grid-template-columns: 1fr; gap: .5rem; }
+      h1 { white-space: normal; font-size: clamp(2.8rem, 12vw, 4.5rem); }
+      .robot-figure { width: min(100%, 350px); margin: 0 auto; }
+    }
+    @media (max-width: 600px) {
+      .resume { top: 1.25rem; right: 1.25rem; }
+      .orbit { top: auto; right: -16rem; bottom: -12rem; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="resume" href="https://drive.google.com/file/d/1dnroPHc1OD5NQvEFIRK3GP5ucMc7hs0R/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Open my resume PDF">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Resume
+    </a>
+    <div class="orbit" aria-hidden="true"></div>
+    <div class="hero-layout">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">Robotics · Learning by building</p>
+      <h1 id="intro-title">Hi, I’m <span>Kapil Meena.</span></h1>
+      <p class="copy">I’m Kapil Meena, beginning my journey into robotics. I’m curious about how code, electronics, and machines work together, and I’ll be sharing what I learn and build along the way.</p>
+      <p class="note"><span class="dot" aria-hidden="true"></span>Follow along as I build my robotics future.</p>
+    </section>
+    <figure class="robot-figure">
+      <img src="robot-rover.png" alt="A small friendly DIY robot rover with ultrasonic sensor eyes, wheels, exposed electronics, and a smiling display" width="1536" height="1024">
+    </figure>
+    </div>
+  </main>
+  <section class="learning" aria-label="Robotics lessons">
+    <header class="lesson-hub">
+      <div class="lesson-hub-row">
+        <div><h2>5 essential lessons before starting robotics</h2><p>A compact guide to the ideas, tools, roadmap, and references I’m learning.</p></div>
+        <button class="lesson-hub-button" id="lesson-hub-button" type="button" aria-expanded="false" aria-controls="lesson-stack">Explore all 5 lessons <span aria-hidden="true">↓</span></button>
+      </div>
+    </header>
+    <div class="lesson-stack" id="lesson-stack" hidden>
+    <div class="lesson-card">
+      <button class="lesson-toggle" id="lesson-toggle" type="button" aria-expanded="false" aria-controls="lesson-content">
+        <span class="lesson-number">01</span>
+        <span class="lesson-title-wrap"><small>Lesson 1 · The landscape</small><strong>Robotics fields</strong><span>Explore the four major robot categories and the work behind them.</span></span>
+        <span class="lesson-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="lesson-content" id="lesson-content" hidden>
+        <p class="lesson-lead">For learning and careers, robotics can be explored through four broad categories. Select one to see where it is used and the core engineering work involved.</p>
+        <div class="category-grid" role="group" aria-label="Robot categories">
+          <button class="category" type="button" data-robot="amr" aria-pressed="false"><span class="category-icon" aria-hidden="true">A</span><strong>Autonomous Mobile Robot (AMR)</strong><span class="arrow" aria-hidden="true">→</span></button>
+          <button class="category" type="button" data-robot="manipulator" aria-pressed="false"><span class="category-icon" aria-hidden="true">B</span><strong>Manipulator</strong><span class="arrow" aria-hidden="true">→</span></button>
+          <button class="category" type="button" data-robot="quadruped" aria-pressed="false"><span class="category-icon" aria-hidden="true">C</span><strong>Quadruped</strong><span class="arrow" aria-hidden="true">→</span></button>
+          <button class="category" type="button" data-robot="humanoid" aria-pressed="false"><span class="category-icon" aria-hidden="true">D</span><strong>Humanoid</strong><span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+        <article class="category-detail" id="category-detail" aria-live="polite" hidden>
+          <img id="category-image" src="" alt="">
+          <div class="category-detail-content">
+            <span class="detail-kicker" id="detail-kicker"></span>
+            <h3 id="detail-title"></h3>
+            <p class="category-summary" id="detail-summary"></p>
+            <section class="detail-group" aria-labelledby="functions-title"><h4 id="functions-title">Core functions to explore</h4><ul class="function-list" id="detail-functions"></ul></section>
+            <section class="detail-group" aria-labelledby="roles-title"><h4 id="roles-title">Possible roles</h4><p id="career-roles"></p></section>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="lesson-card">
+      <button class="lesson-toggle" id="lesson-2-toggle" type="button" aria-expanded="false" aria-controls="lesson-2-content">
+        <span class="lesson-number">02</span>
+        <span class="lesson-title-wrap"><small>Lesson 2 · Where to start</small><strong>How to Begin Your Robotics Journey</strong><span>Start with programming, ROS, and the maths behind robot movement.</span></span>
+        <span class="lesson-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="lesson-content" id="lesson-2-content" hidden>
+        <div class="foundation-list" aria-label="Three robotics foundations">
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">A</span><strong>Programming</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><p>Learn C and Python, then use them to give a robot instructions, read sensor data, and respond to its surroundings.</p></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">B</span><strong>ROS — Robot Operating System</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><p>ROS is a set of tools that helps different parts of a robot’s software communicate and work together.</p></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">C</span><strong>Mathematics</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><p>Build up algebra, probability, and calculus. These help describe robot position, handle uncertainty, and understand motion.</p></details>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-card">
+      <button class="lesson-toggle" id="lesson-3-toggle" type="button" aria-expanded="false" aria-controls="lesson-3-content">
+        <span class="lesson-number">03</span>
+        <span class="lesson-title-wrap"><small>Lesson 3 · Tools of the journey</small><strong>Software &amp; hardware</strong><span>The software and physical parts used to build and understand robots.</span></span>
+        <span class="lesson-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="lesson-content" id="lesson-3-content" hidden>
+        <div class="foundation-list" aria-label="Robotics software and hardware">
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">A</span><strong>Visual Studio Code (VS Code)</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><ul class="tool-points"><li>Write and edit Python or C++ robot code.</li><li>Organize robotics projects and files.</li><li>Use extensions for coding and debugging.</li></ul></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">B</span><strong>Gazebo Simulator</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><ul class="tool-points"><li>Build a virtual robot and environment.</li><li>Test sensors and robot movement safely.</li><li>Try navigation or arm control in simulation.</li></ul></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">C</span><strong>ROS Visualization (RViz)</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><ul class="tool-points"><li>View the robot model and coordinate frames.</li><li>Display sensor data such as laser scans.</li><li>Inspect maps and planned navigation paths.</li></ul></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">D</span><strong>Multi-Joint dynamics with Contact (MuJoCo)</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><ul class="tool-points"><li>Simulate robot bodies, joints, and contact.</li><li>Test movement and control ideas.</li><li>Explore robotics and machine-learning experiments.</li></ul></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">E</span><strong>Computer-Aided Design (CAD): FreeCAD / Onshape</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><ul class="tool-points"><li>Design 3D robot parts and mechanisms.</li><li>Check dimensions and how parts fit together.</li><li>Prepare designs for fabrication or 3D printing.</li></ul></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">F</span><strong>Vision-Language-Action (VLA) training</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><ul class="tool-points"><li>Use camera input to understand a scene.</li><li>Interpret a human instruction.</li><li>Choose a robot action from vision and language.</li></ul></details>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-card">
+      <button class="lesson-toggle" id="lesson-4-toggle" type="button" aria-expanded="false" aria-controls="lesson-4-content">
+        <span class="lesson-number">04</span>
+        <span class="lesson-title-wrap"><small>Lesson 4 · One-month plan</small><strong>My robotics learning roadmap</strong><span>A priority-based path from programming foundations to applying them in robotics.</span></span>
+        <span class="lesson-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="lesson-content" id="lesson-4-content" hidden>
+        <div class="roadmap-list" aria-label="One-month robotics roadmap">
+          <details class="foundation-item roadmap-item"><summary><span class="roman-number">I</span><strong>Programming foundations — C, C++, and Python</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>Start with the basics of C and Python.</li><li>Learn C++ objects, pointers, inheritance, and composition.</li><li>Then study references, SOLID principles, design patterns, threads, and mutex locks.</li></ul></div></details>
+          <details class="foundation-item roadmap-item"><summary><span class="roman-number">II</span><strong>Math &amp; Physics</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>Build the math and physics foundations used in robotics.</li><li>Use them to understand robot movement and interaction.</li></ul></div></details>
+          <details class="foundation-item roadmap-item"><summary><span class="roman-number">III</span><strong>Robotics fundamentals</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>Kinematics</li><li>Dynamics</li><li>Path planning</li><li>Path and trajectory</li><li>DH parameters</li></ul></div></details>
+          <details class="foundation-item roadmap-item"><summary><span class="roman-number">IV</span><strong>Test small C++ programs</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>Write a small C++ program.</li><li>Run it and check the result.</li><li>Find and fix any problems.</li></ul></div></details>
+          <details class="foundation-item roadmap-item"><summary><span class="roman-number">V</span><strong>Go deeper: connect concepts to robotics</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>Choose a programming concept.</li><li>Write and run code that uses it; solve any errors.</li><li>Explore how the concept applies to a robot.</li></ul></div></details>
+          <details class="foundation-item roadmap-item"><summary><span class="roman-number">VI</span><strong>Robot learning with MuJoCo</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>Build or load a robot model in MuJoCo.</li><li>Explore its movement in simulation.</li><li>Continue learning robot behavior through experiments.</li></ul></div></details>
+          <details class="foundation-item roadmap-item"><summary><span class="roman-number">VII</span><strong>Apply what I learn</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>Combine programming, math, and robotics concepts.</li><li>Apply them in practical robot exercises.</li><li>Observe the result and refine the solution.</li></ul></div></details>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-card">
+      <button class="lesson-toggle" id="lesson-5-toggle" type="button" aria-expanded="false" aria-controls="lesson-5-content">
+        <span class="lesson-number">05</span>
+        <span class="lesson-title-wrap"><small>Lesson 5 · References</small><strong>Resources for my robotics journey</strong><span>Books and documentation I’ll return to while learning.</span></span>
+        <span class="lesson-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="lesson-content" id="lesson-5-content" hidden>
+        <div class="foundation-list" aria-label="Robotics learning references">
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">A</span><strong>Modern Robotics — Kevin M. Lynch &amp; Frank C. Park</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>Study robot motion, kinematics, and dynamics.</li><li>Use it as a deeper reference for robotics fundamentals.</li></ul></div></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">B</span><strong>Robotics and Control — R. K. Mittal &amp; I. J. Nagrath</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>Refer to it for robotics and control concepts.</li><li>Use it alongside the math and physics foundations.</li></ul></div></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">C</span><strong>Clean Code — Robert C. Martin</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>Learn habits for making code easier to read.</li><li>Write code other people can understand and maintain.</li></ul></div></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">D</span><strong>ROS 2 Documentation</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>Use the official documentation when learning ROS 2.</li><li>Return to it when you run into ROS 2 questions or problems.</li></ul><p><a href="https://docs.ros.org/" target="_blank" rel="noopener noreferrer">Open ROS 2 documentation ↗</a></p></div></details>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+  <section class="journey" aria-labelledby="journey-title">
+    <header class="journey-heading">
+      <p class="eyebrow">Beyond the lessons · My experience</p>
+      <h2 id="journey-title">My journey, week by week</h2>
+      <p>What I’m learning, what I’m questioning, and how I’m preparing for a robotics career.</p>
+    </header>
+    <article class="week-card">
+      <button class="lesson-toggle" id="week-1-toggle" type="button" aria-expanded="false" aria-controls="week-1-content">
+        <span class="lesson-number">W1</span>
+        <span class="lesson-title-wrap"><small>Week 1</small><strong>What I learned this week</strong><span>Notes from two videos and my first robotics research.</span></span>
+        <span class="lesson-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="week-content" id="week-1-content" hidden>
+        <p class="story-opening">This week I watched two videos and started connecting interview preparation with the technical ideas behind robotics.</p>
+        <h3 class="video-heading"><span>Video 01</span> Japanese recruitment &amp; interview tips</h3>
+        <div class="foundation-list week-takeaways">
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">A</span><strong>Japan work visa and HSP route</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li><b>Work-related status:</b> the video said to first secure a job offer and then follow the employer’s process for the appropriate status of residence.</li><li><b>Highly Skilled Professional (HSP):</b> a separate points-based route with eligibility requirements.</li><li><b>Japanese:</b> the speaker recommended aiming for JLPT N3.</li><li>These were my notes from one video; I’ll verify current requirements for my own situation.</li></ul><p><a href="https://www.moj.go.jp/isa/applications/resources/newimmiact_3_evaluate_index.html" target="_blank" rel="noopener noreferrer">Japan Immigration Services Agency: HSP points guidance ↗</a></p></div></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">B</span><strong>Make my CV show my engineering contribution</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>I felt my resume needed improvement; a project title alone does not show my skills or contribution.</li><li>For each project, explain the problem, what I designed or built, and the result.</li><li>Use specific engineering details, such as a mobile robot subsystem, its design choices, and latency budget, instead of only writing “built a robot.”</li><li>Keep the CV clear and presentable so a recruiter can quickly understand my work.</li></ul></div></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">C</span><strong>How I’ll answer a project question in three depths</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li><b>Depth 1 — Short answer (about 20–30 seconds):</b> name the project, the problem it solves, and why it matters.</li><li><b>Depth 2 — Technical answer (about 2–3 minutes):</b> describe the architecture, my contribution, one difficult bug or tradeoff, and how I handled it.</li><li><b>Depth 3 — Whiteboard:</b> draw the system, then walk through the algorithm, maths, and decisions step by step.</li><li>Start with the short version, then go deeper when the interviewer asks. Practise by recording myself, reviewing it, and trying again.</li></ul></div></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">D</span><strong>Explain my problem-solving approach</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>First, make sure I understand the problem and clarify what is being asked.</li><li>Break it into smaller steps and explain the solution I plan to try.</li><li>Write or adapt code, test it, and talk through bugs or tradeoffs.</li><li>The video’s point was that interviewers want to see my reasoning, not only a finished code answer. AI can help me, but I need to understand and explain the result.</li></ul></div></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">E</span><strong>Why reliability matters in robotics</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>The speaker used a 1% failure example to explain that a small per-task failure rate can still create frequent failures when a robot repeats a task many times.</li><li>My takeaway is to test edge cases, measure how often failures happen, and keep improving the system.</li></ul></div></details>
+        </div>
+        <h3 class="video-heading"><span>Video 02</span> Robotics ideas I explored</h3>
+        <p class="video-intro">After the first video, I watched a second one covering these topics. It gave me a brief introduction to how AI, robot software, electronics, mechanics, and maths connect.</p>
+        <div class="week-takeaways">
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">A</span><strong>AI, AGI &amp; ASI — how are they different?</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li><b>AI — Artificial Intelligence:</b> systems designed for tasks such as perception, reasoning, and decision-making. In robotics, AI can help interpret sensors, recognize objects, or select actions.</li><li><b>AGI — Artificial General Intelligence:</b> a proposed kind of intelligence that could handle a broad range of tasks. It remains a research goal, not a standard capability of today’s robots.</li><li><b>ASI — Artificial Superintelligence:</b> a hypothetical intelligence that would exceed human abilities across many areas; it is not a current robotics tool.</li></ul></div></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">B</span><strong>VLA vs WAM &amp; action chunking</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li><b>VLA — Vision-Language-Action model:</b> uses visual input and language instructions to produce robot actions.</li><li><b>WAM — World-Action Model:</b> connects predictions about how the world may change with actions a robot can take.</li><li><b>Action chunking:</b> predicts a short sequence of actions together, so a robot can carry out a small movement plan.</li></ul></div></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">C</span><strong>Robot software patterns &amp; filtering</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li><b>State machine pattern:</b> organize behavior into named states and define what causes the robot to move between them.</li><li><b>Keyword filtering before an AI/LLM step:</b> check or filter input before passing it to a model.</li><li><b>Robot infrastructure:</b> software components and connections that let robot modules, sensors, and controllers work together.</li></ul></div></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">D</span><strong>Motor control, torque &amp; power</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li><b>PWM — Pulse-Width Modulation:</b> a common way to control motor or actuator output by changing a pulsed signal.</li><li><b>Stall torque:</b> the torque a motor produces when its shaft is prevented from turning; it is not a normal continuous operating point.</li><li>Check that supply voltage suits the motors and electronics, and that the supply can deliver the current needed when several motors operate at once.</li></ul></div></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">E</span><strong>SLAM &amp; vision in real environments</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li><b>SLAM — Simultaneous Localization and Mapping:</b> build a map while estimating where the robot is in that map.</li><li>Object detection must handle glare from shiny surfaces, tilted objects, and objects that are partly hidden.</li><li>I also explored YOLO for recognizing objects in images.</li></ul></div></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">F</span><strong>3D printing, control theory &amp; reinforcement learning</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><ul><li>Learn basic 3D design and how a 3D printer turns a model into a physical robot part.</li><li>Strengthen math for robotics and control systems, which use models and feedback to guide movement.</li><li><b>RL — Reinforcement Learning:</b> study how an agent learns actions through interaction and feedback from an environment.</li></ul></div></details>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section class="journey" aria-label="Weekly robotics journey">
+    <article class="week-card">
+      <button class="lesson-toggle" id="week-2-toggle" type="button" aria-expanded="false" aria-controls="week-2-content">
+        <span class="lesson-number">W2</span>
+        <span class="lesson-title-wrap"><small>Week 2</small><strong>What I learned</strong><span>A full video series from Fusion Bots by Karan and the foundations I’m taking forward.</span></span>
+        <span class="lesson-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="week-content" id="week-2-content" hidden>
+        <p class="story-opening">In Week 2, I completed a video series from Fusion Bots by Karan. It helped me see the different roles in robotics, what this series will cover, and how I can begin building my own robot projects.</p>
+        <h3 class="video-heading"><span>First thing I learned</span> Choosing a direction and planning my learning</h3>
+        <div class="week-takeaways">
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">A</span><strong>Explore the different robotics career paths</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><p>The series showed me that robotics has several areas of work. I can explore these fields, find what interests me, and change direction or try another area as I learn.</p><ul><li>Motion planning and control</li><li>Computer vision and large language models (LLMs)</li><li>Embedded systems</li><li>Modeling and reinforcement learning</li><li>Mechanical design and analysis</li></ul></div></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">B</span><strong>What the robotics series will cover</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><p>This is the learning path I’m following through the series:</p><ul><li>Math for robotics</li><li>Writing efficient, industry-level C++</li><li>Robot visualization and digital twins</li><li>Working with a physical robot</li><li>Planning efficient robot motion</li><li>Building our own APIs so I understand what happens inside them, instead of relying on an interface I don’t understand</li></ul></div></details>
+          <details class="foundation-item"><summary><span class="category-icon" aria-hidden="true">D</span><strong>Build a clean ROS workspace for my robot</strong><span class="foundation-chevron" aria-hidden="true">⌄</span></summary><div class="roadmap-body"><p>A robot project needs an organized workspace so its code is understandable and easier to maintain.</p><ul><li>Install ROS and use its documentation as a reference while I work.</li><li>Create a workspace and organize the required packages, files, and folders.</li><li>Keep the project structure clear and presentable.</li><li>Approach the algorithm myself and work through the architecture, maths, and physics behind it.</li></ul></div></details>
+        </div>
+        <h3 class="video-heading"><span>Second thing I learned</span> What does it take to make a robot move?</h3>
+        <section class="motion-lesson motion-session" aria-label="Start with motion planning">
+            <p class="motion-session-label">Start with motion planning</p><p>I imagine a robot that needs to move from point A to point B. It knows its current position and its goal. Sensors help it understand the surroundings, including obstacles. Motion planning turns that information into a safe way to move.</p>
+            <figure class="motion-figure">
+              <svg viewBox="0 0 820 310" role="img" aria-labelledby="motion-title motion-desc">
+                <title id="motion-title">A robot plans a route from point A to point B around an obstacle</title>
+                <desc id="motion-desc">A dotted straight route is blocked by an obstacle. A curved green route passes around it through three waypoints. Beneath the map, the route is shown as a position over time chart.</desc>
+                <rect x="1" y="1" width="818" height="308" rx="22" fill="#f5f7f1" stroke="#dce3d9"/>
+                <text x="34" y="38" fill="#53655a" font-size="14" font-family="system-ui" font-weight="700">PLAN A SAFE ROUTE</text>
+                <path d="M100 132 C260 132 500 132 710 132" fill="none" stroke="#b9c5ba" stroke-width="3" stroke-dasharray="8 9"/>
+                <rect x="365" y="85" width="104" height="95" rx="20" fill="#f0d6c0" stroke="#cf9b73" stroke-width="2"/>
+                <text x="417" y="137" text-anchor="middle" fill="#69442e" font-size="13" font-family="system-ui" font-weight="700">OBSTACLE</text>
+                <path d="M100 132 C185 132 225 215 310 215 C350 215 345 63 500 63 C575 63 614 132 710 132" fill="none" stroke="#28745c" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="100" cy="132" r="11" fill="#28745c"/><circle cx="710" cy="132" r="11" fill="#d38b39"/>
+                <circle cx="225" cy="190" r="7" fill="#fff" stroke="#28745c" stroke-width="4"/><circle cx="500" cy="63" r="7" fill="#fff" stroke="#28745c" stroke-width="4"/><circle cx="614" cy="107" r="7" fill="#fff" stroke="#28745c" stroke-width="4"/>
+                <text x="90" y="164" fill="#20352d" font-size="15" font-family="system-ui" font-weight="700">A · Start</text><text x="677" y="164" fill="#20352d" font-size="15" font-family="system-ui" font-weight="700">B · Goal</text>
+                <text x="35" y="270" fill="#53655a" font-size="13" font-family="system-ui">ROUTE / WAYPOINTS</text><path d="M205 265 H770" stroke="#a9b7ac" stroke-width="2"/><circle cx="250" cy="265" r="5" fill="#28745c"/><circle cx="390" cy="265" r="5" fill="#28745c"/><circle cx="540" cy="265" r="5" fill="#28745c"/><circle cx="700" cy="265" r="5" fill="#d38b39"/>
+              </svg>
+              <figcaption>The planner routes around the obstacle. Waypoints describe the route; timing and speed are added separately.</figcaption>
+            </figure>
+            <p><b>Path planning</b> searches for a route that avoids collisions. A path can be described as a sequence of points or waypoints. The robot’s sensors update its view of the environment so the route can adapt when something blocks the way.</p>
+            <p><b>Path interpolation</b> fills in intermediate positions between the selected points and can smooth the motion. It describes where along the route the robot should move, but not by itself when it should reach each point.</p>
+            <p><b>Trajectory planning</b> adds time to the motion: speed and acceleration along the path. For a simple constant-acceleration example, distance can be written as <span class="equation">s = ut + ½at²</span>, where <i>u</i> is initial speed, <i>a</i> is acceleration, and <i>t</i> is time. Real robot trajectories must also respect joint, motor, and safety limits.</p>
+            <p>Planning can happen in <b>joint space</b> (choosing each joint’s motion) or <b>Cartesian space</b> (choosing the end effector’s motion in the workspace). Forward kinematics calculates where the robot ends up from its joint values; inverse kinematics finds joint values that can reach a desired position.</p>
+            <p>As I build the software, I’ll also meet design patterns: <b>Strategy</b> for swapping planning methods, <b>Factory</b> for creating the right planner, <b>Composition</b> for assembling components, and <b>State</b> for managing modes such as moving, turning, or holding.</p>
+                  </section>
+      </div>
+    </article>
+  </section>
+  <script>
+    const categories = {
+      amr: { image: "amr-warehouse.png", alt: "An autonomous mobile robot carrying a large crate through a warehouse", roles: "AMR / robotics software engineer · Navigation engineer · Robotics technician", next: "Start with coordinate frames, sensors, and a small obstacle-avoidance project.", title: 'Autonomous Mobile Robot (AMR)', summary: 'AMRs navigate changing environments and move materials in places such as warehouses. Their systems combine sensing, mapping, and safe movement.', functions: ['Navigation', 'Vision & object detection', 'SLAM: mapping + localization', 'Motion planning + control'] },
+      manipulator: { image: "robotic-arm.png", alt: "An industrial robotic arm handling a component on an assembly line", roles: "Robotics engineer · Robot integration engineer · Manipulator controls engineer", next: "Learn forward and inverse kinematics, then simulate a pick-and-place task.", title: 'Manipulator robots', summary: 'Robotic arms work within a reach envelope to handle parts, assemble products, or perform precise tasks in factories and labs.', functions: ['Kinematics', 'Dynamics', 'Vision & perception', 'Motion planning + control'] },
+      quadruped: { image: "quadruped-robot.png", alt: "A four-legged robot walking over rough terrain", roles: "Legged robotics engineer · Controls engineer · Robotics researcher", next: "Study rigid-body motion and feedback control; try a gait simulation.", title: 'Quadruped robots', summary: 'Four-legged robots traverse uneven terrain for inspection, research, and remote operations. They must choose footholds and recover stability as they move.', functions: ['Motion planning', 'Stability + balance', 'Vision & perception', 'Control systems'] },
+      humanoid: { image: "humanoid-robot.png", alt: "A humanoid robot standing in a robotics research lab", roles: "Humanoid robotics engineer · Motion planning engineer · Research engineer", next: "Build foundations in dynamics, balance, and whole-body motion planning.", title: 'Humanoid robots', summary: 'Humanoids are designed to move and interact in human-oriented spaces. Coordinating the whole body through standing, walking, and reaching is a core challenge.', functions: ['Balance', 'Motion planning', 'Dynamics', 'Gait planning'] }
+    };
+    const hubButton = document.getElementById('lesson-hub-button');
+    const lessonStack = document.getElementById('lesson-stack');
+    hubButton.addEventListener('click', () => {
+      const open = hubButton.getAttribute('aria-expanded') !== 'true';
+      hubButton.setAttribute('aria-expanded', String(open));
+      hubButton.innerHTML = open ? 'Close lessons <span aria-hidden="true">↑</span>' : 'Explore all 5 lessons <span aria-hidden="true">↓</span>';
+      lessonStack.hidden = !open;
+      lessonStack.classList.toggle('is-open', open);
+    });
+    document.querySelectorAll('.lesson-toggle').forEach(toggle => {
+      const content = document.getElementById(toggle.getAttribute('aria-controls'));
+      toggle.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(open));
+        content.hidden = !open;
+      });
+    });
+    const categoryButtons = document.querySelectorAll('[data-robot]');
+    categoryButtons.forEach(button => button.addEventListener('click', () => {
+      const detail = document.getElementById('category-detail');
+      const wasSelected = button.getAttribute('aria-pressed') === 'true';
+      categoryButtons.forEach(other => other.setAttribute('aria-pressed', 'false'));
+      if (wasSelected) {
+        detail.hidden = true;
+        return;
+      }
+      const item = categories[button.dataset.robot];
+      button.setAttribute('aria-pressed', 'true');
+      document.getElementById('detail-title').textContent = item.title;
+      const image = document.getElementById('category-image'); image.src = item.image; image.alt = item.alt;
+      document.getElementById('detail-kicker').textContent = 'Industry + career view';
+      document.getElementById('detail-summary').textContent = item.summary;
+      const list = document.getElementById('detail-functions');
+      list.replaceChildren(...item.functions.map(label => { const li = document.createElement('li'); li.textContent = label; return li; }));
+      document.getElementById('career-roles').textContent = item.roles;
+      document.getElementById('category-detail').hidden = false;
+    }));
+  </script>
+</body>
+</html>
